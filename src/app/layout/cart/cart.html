@@ -1,0 +1,153 @@
+<main class="py-12 md:py-24 px-6 lg:px-20 min-h-screen bg-slate-50">
+    <div class="max-w-5xl mx-auto">
+        <!-- Header -->
+        <div class="mb-12 pb-6 border-b border-slate-200 flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+                <h1 class="text-3xl font-bold text-slate-900 mb-2">Shopping Cart</h1>
+                <p class="text-sm text-slate-500">Review your selected items before checking out.</p>
+            </div>
+            <a routerLink="/product-list" class="text-sm font-semibold text-brand hover:underline transition-all">
+                Continue Shopping
+            </a>
+        </div>
+
+        @if (cartItems.length === 0) {
+            <div class="flex flex-col items-center justify-center py-20 bg-white rounded-xl border border-slate-200">
+                <h3 class="text-xl font-semibold text-slate-900 mb-2">Your cart is empty</h3>
+                <p class="text-sm text-slate-500 mb-8">Looks like you haven't added anything to your cart yet.</p>
+                <button routerLink="/product-list" class="px-8 py-3 bg-primary text-white font-semibold rounded-lg hover:bg-slate-800 transition-all">
+                    Start Shopping
+                </button>
+            </div>
+        } @else {
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+                <!-- Cart Items -->
+                <div class="lg:col-span-2 space-y-6">
+                    @for (item of cartItems; track item.product._id) {
+                        <div class="flex flex-col sm:flex-row items-center gap-6 p-6 bg-white rounded-xl border border-slate-200 group transition-all">
+                            <div class="w-24 h-32 flex-shrink-0 overflow-hidden rounded-lg bg-slate-50 border border-slate-100">
+                                <img [src]="item.product.imgURL.startsWith('http') ? item.product.imgURL : staticURL + item.product.imgURL" 
+                                     class="w-full h-full object-cover" 
+                                     [alt]="item.product.name">
+                            </div>
+                            
+                            <div class="flex-1 flex flex-col justify-between h-auto sm:h-32 w-full">
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <h4 class="text-lg font-bold text-slate-900 cursor-pointer hover:text-brand transition-colors" [routerLink]="['/product-details', item.product.slug]">
+                                            {{ item.product.name }}
+                                        </h4>
+                                        <p class="text-xs text-slate-500 mt-1">Ref: {{ item.product._id.slice(-8).toUpperCase() }}</p>
+                                    </div>
+                                    <button (click)="remove(item.product._id)" class="text-slate-400 hover:text-red-600 font-semibold transition-colors">
+                                        Remove
+                                    </button>
+                                </div>
+                                
+                                <div class="flex items-center justify-between w-full mt-4 sm:mt-auto">
+                                    <div class="flex items-center gap-6">
+                                        <!-- Quantity Picker -->
+                                        <div class="flex items-center border border-slate-200 rounded-lg overflow-hidden h-9 bg-slate-50">
+                                            <button (click)="decrement(item.product._id, item.quantity)" 
+                                                    class="px-3 h-full hover:bg-slate-200 transition-colors text-slate-600 disabled:opacity-30">
+                                                -
+                                            </button>
+                                            <div class="px-3 text-sm font-bold text-slate-800 border-x border-slate-200 h-full flex items-center min-w-[40px] justify-center bg-white italic">
+                                                {{ item.quantity }}
+                                            </div>
+                                            <button (click)="increment(item.product._id, item.quantity)" 
+                                                    [disabled]="item.quantity >= item.product.stock"
+                                                    class="px-3 h-full hover:bg-slate-200 transition-colors text-slate-600 disabled:opacity-30">
+                                                +
+                                            </button>
+                                        </div>
+                                        <div class="flex flex-col">
+                                            <div class="text-xs font-semibold text-slate-400">
+                                                ${{ item.product.price | number:'1.2-2' }} each
+                                            </div>
+                                            @if (item.quantity >= item.product.stock) {
+                                                <span class="text-[10px] text-red-500 font-bold uppercase mt-0.5 animate-pulse">Max Stock reached</span>
+                                            }
+                                        </div>
+                                    </div>
+                                    <span class="text-lg font-bold text-slate-900">${{ (item.product.price * item.quantity) | number:'1.2-2' }}</span>
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+                    <div class="flex justify-start pt-2">
+                        <button (click)="clear()" class="text-slate-400 hover:text-red-500 text-sm font-semibold transition-colors">
+                            Clear Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="lg:col-span-1">
+                    <div class="bg-white border border-slate-200 rounded-xl p-8 sticky top-28 shadow-sm">
+                        <h3 class="text-xl font-bold text-slate-900 mb-8">Order Summary</h3>
+                        
+                        <div class="space-y-4 mb-8">
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-slate-500">Subtotal</span>
+                                <span class="text-sm font-semibold text-slate-900">${{ totalPrice | number:'1.2-2' }}</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-slate-500">Shipping</span>
+                                <span class="text-sm font-semibold text-green-600">Free</span>
+                            </div>
+                            <div class="pt-6 border-t border-slate-100 flex justify-between items-center">
+                                <span class="text-base font-bold text-slate-900">Total</span>
+                                <span class="text-2xl font-bold text-slate-900">${{ totalPrice | number:'1.2-2' }}</span>
+                            </div>
+                        </div>
+
+                        <!-- Shipping Info -->
+                        <div class="space-y-4 mb-8">
+                            <label class="text-xs font-bold text-slate-500 uppercase tracking-widest block">Shipment Destination</label>
+                            
+                            @if (userAddresses.length > 0) {
+                                <div class="grid grid-cols-1 gap-2 mb-4">
+                                    @for (addr of userAddresses; track $index) {
+                                        <button (click)="selectAddress(addr.address)" 
+                                                class="flex items-center justify-between p-3 rounded-lg border text-left transition-all"
+                                                [ngClass]="shippingAddress === addr.address ? 'bg-brand/5 border-brand ring-1 ring-brand' : 'bg-white border-slate-200 hover:border-slate-300'">
+                                            <div>
+                                                <p class="text-xs font-bold text-slate-900 border-b border-slate-100 inline-block mb-1 capitalize">{{ addr.label }}</p>
+                                                <p class="text-[11px] text-slate-500 truncate max-w-[200px]">{{ addr.address }}</p>
+                                            </div>
+                                            @if (shippingAddress === addr.address) {
+                                                <div class="w-1.5 h-1.5 rounded-full bg-brand"></div>
+                                            }
+                                        </button>
+                                    }
+                                </div>
+                            }
+
+                            <div class="space-y-2">
+                                <p class="text-[10px] font-bold text-slate-400 uppercase tracking-tighter">Current Target Address</p>
+                                <textarea 
+                                    [(ngModel)]="shippingAddress"
+                                    class="w-full bg-slate-50 border border-slate-200 rounded px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-brand transition-all text-slate-900 placeholder:text-slate-400 resize-none font-medium" 
+                                    placeholder="Enter precision delivery coordinates..." 
+                                    rows="3"></textarea>
+                            </div>
+                        </div>
+
+                        <button 
+                            (click)="checkout()"
+                            [disabled]="isProcessing || cartItems.length === 0"
+                            class="w-full py-3 bg-primary text-white font-bold rounded-lg hover:bg-slate-800 transition-all shadow-sm disabled:opacity-50">
+                            {{ isProcessing ? 'Processing...' : 'Checkout' }}
+                        </button>
+                        
+                        <div class="mt-6 text-center">
+                            <p class="text-[11px] text-slate-400 font-medium">Secure Checkout Guaranteed</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</main>

@@ -1,0 +1,124 @@
+<div class="py-12 px-6 lg:px-10 bg-slate-50 min-h-screen">
+    <!-- Header -->
+    <div class="mb-10 flex flex-col md:flex-row md:items-end justify-between border-b border-slate-200 pb-8">
+        <div>
+            <h2 class="text-3xl font-bold text-slate-900">FAQ Manager</h2>
+            <p class="text-slate-500 text-sm mt-2">Add, edit, or remove frequently asked questions.</p>
+        </div>
+    </div>
+
+    @if (isLoading) {
+        <div class="flex items-center justify-center py-40">
+            <div class="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin"></div>
+        </div>
+    } @else {
+        <!-- Add New FAQ -->
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-8 mb-10">
+            <h3 class="text-lg font-bold text-slate-900 mb-6">Add New FAQ</h3>
+            <div class="space-y-4">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
+                    <div class="md:col-span-2 space-y-1">
+                        <label class="text-sm font-medium text-slate-700">Question</label>
+                        <input [(ngModel)]="newQuestion" type="text" placeholder="e.g. How long does shipping take?"
+                            class="w-full px-4 py-2.5 border border-slate-300 rounded-lg text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand transition-all placeholder:text-slate-400">
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-sm font-medium text-slate-700">Order</label>
+                        <input [(ngModel)]="newOrder" type="number" placeholder="0"
+                            class="w-full px-4 py-2.5 border border-slate-300 rounded-lg text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand transition-all">
+                    </div>
+                    <button (click)="addFAQ()" class="px-6 py-2.5 bg-primary text-white text-sm font-bold rounded-lg hover:bg-slate-800 transition-all shadow-sm">
+                        Add FAQ
+                    </button>
+                </div>
+                <div class="space-y-1">
+                    <label class="text-sm font-medium text-slate-700">Answer</label>
+                    <textarea [(ngModel)]="newAnswer" rows="3" placeholder="Enter the answer..."
+                        class="w-full px-4 py-3 border border-slate-300 rounded-lg text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand transition-all resize-none placeholder:text-slate-400"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ List -->
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead class="bg-slate-50 border-b border-slate-200">
+                        <tr>
+                            <th class="p-5 text-xs font-bold text-slate-500 uppercase tracking-wider w-12">#</th>
+                            <th class="p-5 text-xs font-bold text-slate-500 uppercase tracking-wider">Question</th>
+                            <th class="p-5 text-xs font-bold text-slate-500 uppercase tracking-wider">Answer</th>
+                            <th class="p-5 text-xs font-bold text-slate-500 uppercase tracking-wider">Status</th>
+                            <th class="p-5 text-xs font-bold text-slate-500 uppercase tracking-wider text-right">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        @for (faq of faqs; track faq._id) {
+                            @if (editingId === faq._id) {
+                                <!-- Editing Row -->
+                                <tr class="bg-blue-50/30">
+                                    <td class="p-4">
+                                        <input [(ngModel)]="editOrder" type="number"
+                                            class="w-14 px-2 py-2 border border-slate-300 rounded-lg text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand/20">
+                                    </td>
+                                    <td class="p-4">
+                                        <input [(ngModel)]="editQuestion" type="text"
+                                            class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand/20">
+                                    </td>
+                                    <td class="p-4">
+                                        <textarea [(ngModel)]="editAnswer" rows="2"
+                                            class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand/20 resize-none"></textarea>
+                                    </td>
+                                    <td class="p-4">
+                                        <select [(ngModel)]="editIsActive"
+                                            class="px-3 py-2 border border-slate-300 rounded-lg text-sm text-slate-900 focus:outline-none">
+                                            <option [ngValue]="true">Active</option>
+                                            <option [ngValue]="false">Hidden</option>
+                                        </select>
+                                    </td>
+                                    <td class="p-4 text-right">
+                                        <div class="flex justify-end gap-4">
+                                            <button (click)="saveEdit()" class="text-sm font-semibold text-brand hover:underline">Save</button>
+                                            <button (click)="cancelEdit()" class="text-sm font-semibold text-slate-500 hover:underline">Cancel</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            } @else {
+                                <!-- Display Row -->
+                                <tr class="hover:bg-slate-50 transition-colors">
+                                    <td class="p-5">
+                                        <span class="text-sm font-bold text-slate-900">{{ faq.order }}</span>
+                                    </td>
+                                    <td class="p-5">
+                                        <span class="text-sm font-bold text-slate-900">{{ faq.question }}</span>
+                                    </td>
+                                    <td class="p-5">
+                                        <p class="text-xs text-slate-500 truncate max-w-xs">{{ faq.answer }}</p>
+                                    </td>
+                                    <td class="p-5">
+                                        <span class="px-3 py-1 rounded-full text-xs font-semibold"
+                                              [ngClass]="faq.isActive ? 'bg-green-50 text-green-700 border border-green-200' : 'bg-slate-100 text-slate-500 border border-slate-200'">
+                                            {{ faq.isActive ? 'Active' : 'Hidden' }}
+                                        </span>
+                                    </td>
+                                    <td class="p-5 text-right">
+                                        <div class="flex justify-end gap-5">
+                                            <button (click)="startEdit(faq)" class="text-sm font-semibold text-brand hover:underline">Edit</button>
+                                            <button (click)="deleteFAQ(faq._id!)" class="text-sm font-semibold text-red-600 hover:underline">Delete</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        } @empty {
+                            <tr>
+                                <td colspan="5" class="p-20 text-center">
+                                    <p class="text-slate-500 text-sm">No FAQs found.</p>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+</div>

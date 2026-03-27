@@ -1,0 +1,101 @@
+<div class="py-12 px-6 lg:px-10 bg-slate-50 min-h-screen">
+    <!-- Header -->
+    <div class="mb-10 flex flex-col md:flex-row md:items-end justify-between border-b border-slate-200 pb-8">
+        <div>
+            <h2 class="text-3xl font-bold text-slate-900">Order Management</h2>
+            <p class="text-slate-500 text-sm mt-2">View and manage all customer orders.</p>
+        </div>
+    </div>
+
+    @if (isLoading) {
+        <div class="flex items-center justify-center py-40">
+            <div class="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin"></div>
+        </div>
+    } @else {
+        <!-- Orders Table -->
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead class="bg-slate-50 border-b border-slate-200">
+                        <tr>
+                            <th class="p-6 text-xs font-bold text-slate-500 uppercase tracking-wider">Order ID</th>
+                            <th class="p-6 text-xs font-bold text-slate-500 uppercase tracking-wider">Customer & Delivery</th>
+                            <th class="p-6 text-xs font-bold text-slate-500 uppercase tracking-wider">Items</th>
+                            <th class="p-6 text-xs font-bold text-slate-500 uppercase tracking-wider">Total Amount</th>
+                            <th class="p-6 text-xs font-bold text-slate-500 uppercase tracking-wider">Status</th>
+                            <th class="p-6 text-xs font-bold text-slate-500 uppercase tracking-wider text-right">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        @for (order of orders; track order._id) {
+                            <tr class="hover:bg-slate-50 transition-colors">
+                                <td class="p-6">
+                                    <p class="text-xs font-medium text-slate-400 mb-1">#{{ order._id?.slice(-8)?.toUpperCase() }}</p>
+                                    <p class="text-sm font-semibold text-slate-900">{{ order.createdAt | date:'mediumDate' }}</p>
+                                </td>
+                                <td class="p-6">
+                                    <p class="font-bold text-sm text-slate-900">{{ order.user?.name || 'Unknown User' }}</p>
+                                    <p class="text-xs text-slate-400">{{ order.user?.email }}</p>
+                                    <p class="text-[10px] font-bold text-brand uppercase tracking-widest mt-0.5">{{ order.user?.phone || 'No phone' }}</p>
+                                    <div class="flex items-center gap-1.5 pt-2 border-t border-slate-50">
+                                        <span class="text-[10px] uppercase font-bold text-slate-400 opacity-50">To:</span>
+                                        <p class="text-xs font-medium text-slate-600 truncate max-w-[200px]" [title]="order.shippingAddress">{{ order.shippingAddress }}</p>
+                                    </div>
+                                </td>
+                                <td class="p-6 align-top">
+                                    <div class="flex flex-col gap-2 min-w-[280px] max-h-[220px] overflow-y-auto pr-1">
+                                        @for (item of order.items; track item.product._id) {
+                                            <div class="bg-white border border-slate-200 shadow-sm p-3 rounded-md flex flex-col gap-1.5">
+                                                <p class="font-bold text-slate-800 text-sm">{{ item.product.name || 'Unknown Product' }}</p>
+                                                <div class="flex flex-col gap-1 text-[11px] font-semibold text-slate-500">
+                                                    <div class="flex justify-between items-center bg-slate-50 px-2 py-1 rounded">
+                                                        <span>Product ID:</span>
+                                                        <span class="font-mono text-slate-700">{{ item.product._id || 'N/A' }}</span>
+                                                    </div>
+                                                    <div class="flex justify-between items-center bg-slate-50 px-2 py-1 rounded">
+                                                        <span>Quantity Ordered:</span>
+                                                        <span class="text-brand font-bold">{{ item.quantity }}</span>
+                                                    </div>
+                                                    <div class="flex justify-between items-center bg-slate-50 px-2 py-1 rounded">
+                                                        <span>Stock Left:</span>
+                                                        <span class="text-orange-600 font-bold">{{ item.product.stock !== undefined ? item.product.stock : 'N/A' }}</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        } @empty {
+                                            <span class="text-xs text-slate-400 font-medium">No details available</span>
+                                        }
+                                    </div>
+                                </td>
+                                <td class="p-6">
+                                    <p class="font-bold text-sm text-slate-900">${{ order.totalPrice | number:'1.2-2' }}</p>
+                                </td>
+                                <td class="p-6">
+                                    <span class="px-3 py-1 rounded-full text-xs font-semibold border border-slate-200 bg-white" 
+                                          [ngClass]="getStatusBadgeClass(order.status)">
+                                        {{ order.status | uppercase }}
+                                    </span>
+                                </td>
+                                <td class="p-6 text-right">
+                                    <select 
+                                        (change)="updateStatus(order._id!, $event)"
+                                        class="bg-white border border-slate-300 rounded px-3 py-1 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-1 focus:ring-brand outline-none cursor-pointer">
+                                        @for (status of statuses; track status) {
+                                            <option [value]="status" [selected]="order.status === status">{{ status }}</option>
+                                        }
+                                    </select>
+                                </td>
+                            </tr>
+                        } @empty {
+                            <tr>
+                                <td colspan="6" class="p-32 text-center text-slate-500">
+                                    No orders found.
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+</div>

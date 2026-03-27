@@ -1,0 +1,83 @@
+<div class="py-12 px-6 lg:px-10 bg-slate-50 min-h-screen">
+    <!-- Header -->
+    <div class="mb-10 flex flex-col md:flex-row md:items-end justify-between border-b border-slate-200 pb-8">
+        <div>
+            <h2 class="text-3xl font-bold text-slate-900">Page Content Manager</h2>
+            <p class="text-slate-500 text-sm mt-2">Manage HTML content for static pages like About and Contact.</p>
+        </div>
+    </div>
+
+    @if (isLoading) {
+        <div class="flex items-center justify-center py-40">
+            <div class="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin"></div>
+        </div>
+    } @else {
+        <!-- Pages List -->
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden mb-10">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead class="bg-slate-50 border-b border-slate-200">
+                        <tr>
+                            <th class="p-5 text-xs font-bold text-slate-500 uppercase tracking-wider">Page Name (Slug)</th>
+                            <th class="p-5 text-xs font-bold text-slate-500 uppercase tracking-wider">Title</th>
+                            <th class="p-5 text-xs font-bold text-slate-500 uppercase tracking-wider">Content Snippet</th>
+                            <th class="p-5 text-xs font-bold text-slate-500 uppercase tracking-wider text-right">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        @for (page of pages; track page._id) {
+                            <tr class="hover:bg-slate-50 transition-colors">
+                                <td class="p-5">
+                                    <span class="px-3 py-1 bg-slate-100 rounded text-xs font-bold text-slate-600">/{{ page.slug }}</span>
+                                </td>
+                                <td class="p-5">
+                                    <span class="text-sm font-bold text-slate-900">{{ page.title }}</span>
+                                </td>
+                                <td class="p-5">
+                                    <p class="text-xs text-slate-500 truncate max-w-xs">{{ page.content }}</p>
+                                </td>
+                                <td class="p-5 text-right">
+                                    <button (click)="startEdit(page)" class="text-sm font-semibold text-brand hover:underline">Edit Content</button>
+                                </td>
+                            </tr>
+                        } @empty {
+                            <tr>
+                                <td colspan="4" class="p-20 text-center">
+                                    <p class="text-slate-500 text-sm">No content pages found.</p>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Editor Form -->
+        @if (editingId) {
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-8">
+                <h3 class="text-lg font-bold text-slate-900 mb-6">Editing Content</h3>
+                <div class="space-y-6">
+                    <div class="space-y-1">
+                        <label class="text-sm font-medium text-slate-700">Page Title</label>
+                        <input [(ngModel)]="editTitle" type="text"
+                            class="w-full px-4 py-2.5 border border-slate-300 rounded-lg text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand transition-all">
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-sm font-medium text-slate-700">HTML Content</label>
+                        <p class="text-xs text-slate-500 mb-2">You can use basic HTML tags like &lt;p&gt;, &lt;h1&gt;, &lt;strong&gt;, etc.</p>
+                        <textarea [(ngModel)]="editContent" rows="10"
+                            class="w-full px-4 py-3 font-mono text-sm border border-slate-300 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand transition-all resize-none"></textarea>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <button (click)="saveEdit()" class="px-6 py-2.5 bg-primary text-white text-sm font-bold rounded-lg hover:bg-slate-800 transition-all shadow-sm">
+                            Save Changes
+                        </button>
+                        <button (click)="cancelEdit()" class="px-6 py-2.5 bg-white border border-slate-300 text-slate-700 text-sm font-bold rounded-lg hover:bg-slate-50 transition-all">
+                            Cancel
+                        </button>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+</div>

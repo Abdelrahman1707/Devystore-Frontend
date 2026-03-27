@@ -1,0 +1,22 @@
+<footer class="w-full border-t border-slate-200 bg-white px-6 lg:px-20 py-4">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+        <!-- Logo -->
+        <div class="flex items-center gap-2 cursor-pointer" routerLink="/">
+            <div class="w-1.5 h-5 bg-primary rounded-full"></div>
+            <h1 class="text-base font-bold tracking-tight text-slate-900 uppercase">DEVYSTORE</h1>
+        </div>
+
+        <!-- Nav Links (same as header) -->
+        <nav class="flex items-center gap-8">
+            @for (item of navItems; track item.label) {
+                <a class="text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors cursor-pointer"
+                   [routerLink]="item.url">
+                    {{ item.label }}
+                </a>
+            }
+        </nav>
+
+        <!-- Copyright -->
+        <p class="text-xs text-slate-400 font-medium">© 2026 DEVYSTORE</p>
+    </div>
+</footer>

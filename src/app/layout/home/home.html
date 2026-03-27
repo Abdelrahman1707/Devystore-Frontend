@@ -1,0 +1,192 @@
+<main class="bg-white">
+    <!-- Hero Section -->
+    <section class="relative w-full min-h-[50vh] flex items-center bg-slate-50 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-6 lg:px-20 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center w-full">
+            <div class="py-16 md:py-24">
+                <span class="text-sm font-semibold text-brand tracking-wide mb-4 block">New Season 2026</span>
+                <h1 class="text-4xl lg:text-5xl font-bold text-slate-900 leading-tight mb-8">
+                    Elevate Your Everyday <br/> with Timeless Style.
+                </h1>
+                <p class="text-slate-600 text-lg max-w-md mb-10 leading-relaxed font-medium">
+                    Discover our curated collection of essentials designed for quality, comfort, and a professional look.
+                </p>
+                <button class="px-10 py-4 bg-primary text-white font-semibold rounded-lg hover:bg-slate-800 transition-all shadow-sm" routerLink="/product-list">
+                    Shop the Collection
+                </button>
+            </div>
+            <div class="relative hidden lg:block h-[500px] rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
+                <img class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&q=80&w=1000" alt="Main Hero Image"/>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="py-16 bg-white border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-6 lg:px-20 grid grid-cols-1 md:grid-cols-3 gap-12 text-center md:text-left">
+            <div>
+                <h4 class="text-sm font-bold text-slate-900 mb-2">Quality Materials</h4>
+                <p class="text-sm text-slate-500 leading-relaxed">We source the finest fabrics for long-lasting comfort and durability.</p>
+            </div>
+            <div>
+                <h4 class="text-sm font-bold text-slate-900 mb-2">Free Shipping</h4>
+                <p class="text-sm text-slate-500 leading-relaxed">Swift and secure delivery to your doorstep at no extra cost.</p>
+            </div>
+            <div>
+                <h4 class="text-sm font-bold text-slate-900 mb-2">Customer First</h4>
+                <p class="text-sm text-slate-500 leading-relaxed">Our support team is here to help with any questions or returns.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="py-24 max-w-7xl mx-auto px-6 lg:px-20">
+        <div class="mb-16">
+            <h2 class="text-3xl font-bold text-slate-900">Shop by Category</h2>
+            <div class="h-1 w-12 bg-primary mt-4 rounded-full"></div>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+            <!-- Men -->
+            <div class="group relative aspect-[3/4] overflow-hidden rounded-xl bg-slate-100 border border-slate-200 cursor-pointer shadow-sm transition-all hover:shadow-md" routerLink="/product-list">
+                <img class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" src="https://images.unsplash.com/photo-1488161628813-04466f872be2?auto=format&fit=crop&q=80&w=800" alt="Men's collection"/>
+                <div class="absolute inset-0 bg-black/5 group-hover:bg-black/10 transition-all"></div>
+                <div class="absolute inset-x-0 bottom-6 px-6">
+                    <div class="bg-white/95 backdrop-blur-sm p-4 rounded-lg border border-slate-200 shadow-sm text-center">
+                        <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wider">Men's Collection</h3>
+                    </div>
+                </div>
+            </div>
+            <!-- Women -->
+            <div class="group relative aspect-[3/4] overflow-hidden rounded-xl bg-slate-100 border border-slate-200 cursor-pointer shadow-sm transition-all hover:shadow-md" routerLink="/product-list">
+                <img class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&q=80&w=800" alt="Women's collection"/>
+                <div class="absolute inset-0 bg-black/5 group-hover:bg-black/10 transition-all"></div>
+                <div class="absolute inset-x-0 bottom-6 px-6">
+                    <div class="bg-white/95 backdrop-blur-sm p-4 rounded-lg border border-slate-200 shadow-sm text-center">
+                        <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wider">Women's Collection</h3>
+                    </div>
+                </div>
+            </div>
+            <!-- Accessories -->
+            <div class="group relative aspect-[3/4] overflow-hidden rounded-xl bg-slate-100 border border-slate-200 cursor-pointer shadow-sm transition-all hover:shadow-md md:col-span-2 lg:col-span-1" routerLink="/product-list">
+                <img class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&q=80&w=800" alt="Accessories collection"/>
+                <div class="absolute inset-0 bg-black/5 group-hover:bg-black/10 transition-all"></div>
+                <div class="absolute inset-x-0 bottom-6 px-6">
+                    <div class="bg-white/95 backdrop-blur-sm p-4 rounded-lg border border-slate-200 shadow-sm text-center">
+                        <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wider">Accessories</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Frequently Bought -->
+    <section class="py-24 bg-slate-50" id="frequently-bought-section">
+        <div class="max-w-7xl mx-auto px-6 lg:px-20">
+            <div class="mb-16">
+                <h2 class="text-3xl font-bold text-slate-900">Frequently Bought Products</h2>
+                <div class="h-1 w-12 bg-primary mt-4 rounded-full"></div>
+            </div>
+
+            @if (isFrequentlyLoading) {
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    @for (i of [1,2,3,4]; track i) {
+                        <div class="h-80 bg-white/50 animate-pulse rounded-xl border border-slate-100"></div>
+                    }
+                </div>
+            } @else {
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    @for (product of frequentlyBought; track product._id) {
+                        <app-product [myProduct]="product"></app-product>
+                    } @empty {
+                        <p class="text-slate-500 text-sm">No products available yet.</p>
+                    }
+                </div>
+
+                <!-- Frequently Bought Pagination -->
+                @if (frequentlyBoughtTotalPages > 1) {
+                    <div class="mt-16 flex justify-center items-center gap-2">
+                        <button 
+                            (click)="onFrequentlyBoughtPageChange(frequentlyBoughtPage - 1)"
+                            [disabled]="frequentlyBoughtPage === 1"
+                            class="w-10 h-10 flex items-center justify-center rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 hover:border-slate-300 transition-all disabled:opacity-30 disabled:cursor-not-allowed">
+                            <span class="text-base">←</span>
+                        </button>
+
+                        @for (page of getPagesArray(frequentlyBoughtTotalPages); track page) {
+                            <button 
+                                (click)="onFrequentlyBoughtPageChange(page)"
+                                [ngClass]="frequentlyBoughtPage === page ? 'bg-primary text-white border-primary shadow-lg shadow-primary/10' : 'bg-white text-slate-600 border-slate-200 hover:border-slate-300 hover:bg-slate-50'"
+                                class="w-10 h-10 flex items-center justify-center rounded-lg border text-sm font-bold transition-all duration-300">
+                                {{ page }}
+                            </button>
+                        }
+
+                        <button 
+                            (click)="onFrequentlyBoughtPageChange(frequentlyBoughtPage + 1)"
+                            [disabled]="frequentlyBoughtPage === frequentlyBoughtTotalPages"
+                            class="w-10 h-10 flex items-center justify-center rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 hover:border-slate-300 transition-all disabled:opacity-30 disabled:cursor-not-allowed">
+                            <span class="text-base">→</span>
+                        </button>
+                    </div>
+                }
+            }
+        </div>
+    </section>
+
+    <!-- All Products -->
+    <section class="py-24" id="all-products-section">
+        <div class="max-w-7xl mx-auto px-6 lg:px-20">
+            <div class="mb-16 flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <h2 class="text-3xl font-bold text-slate-900">Discover Our Collection</h2>
+                    <div class="h-1 w-12 bg-primary mt-4 rounded-full"></div>
+                </div>
+                <a routerLink="/product-list" class="text-sm font-bold text-brand hover:underline">View All Category →</a>
+            </div>
+
+            @if (isLoading) {
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    @for (i of [1,2,3,4,5,6,7,8]; track i) {
+                        <div class="h-80 bg-slate-50 animate-pulse rounded-xl border border-slate-100"></div>
+                    }
+                </div>
+            } @else {
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    @for (product of allProducts; track product._id) {
+                        <app-product [myProduct]="product"></app-product>
+                    } @empty {
+                        <p class="text-slate-500 text-sm">No products available yet.</p>
+                    }
+                </div>
+
+                <!-- Pagination -->
+                @if (totalPages > 1) {
+                    <div class="mt-20 flex justify-center items-center gap-2">
+                        <button 
+                            (click)="onPageChange(currentPage - 1)"
+                            [disabled]="currentPage === 1"
+                            class="w-10 h-10 flex items-center justify-center rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 hover:border-slate-300 transition-all disabled:opacity-30 disabled:cursor-not-allowed">
+                            <span class="text-lg">←</span>
+                        </button>
+
+                        @for (page of getPagesArray(totalPages); track page) {
+                            <button 
+                                (click)="onPageChange(page)"
+                                [ngClass]="currentPage === page ? 'bg-primary text-white border-primary shadow-lg shadow-primary/20 scale-110' : 'bg-white text-slate-600 border-slate-200 hover:border-slate-300 hover:bg-slate-50'"
+                                class="w-10 h-10 flex items-center justify-center rounded-lg border text-sm font-bold transition-all duration-300">
+                                {{ page }}
+                            </button>
+                        }
+
+                        <button 
+                            (click)="onPageChange(currentPage + 1)"
+                            [disabled]="currentPage === totalPages"
+                            class="w-10 h-10 flex items-center justify-center rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 hover:border-slate-300 transition-all disabled:opacity-30 disabled:cursor-not-allowed">
+                            <span class="text-lg">→</span>
+                        </button>
+                    </div>
+                }
+            }
+        </div>
+    </section>
+</main>

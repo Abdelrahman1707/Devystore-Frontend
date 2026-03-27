@@ -1,0 +1,87 @@
+<main class="min-h-screen bg-slate-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
+    <div class="sm:mx-auto sm:w-full sm:max-w-md">
+        <h2 class="mt-6 text-center text-3xl font-extrabold text-slate-900 leading-tight">
+            {{ isRegisterMode ? 'Create your account' : 'Sign in to your account' }}
+        </h2>
+        <p class="mt-2 text-center text-sm text-slate-600">
+            Or
+            <a routerLink="/" class="font-medium text-primary hover:underline transition-colors">
+                return to the homepage
+            </a>
+        </p>
+    </div>
+
+    <div class="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
+        <div class="bg-white py-10 px-4 shadow-sm border border-slate-200 sm:rounded-xl sm:px-10">
+            <form class="space-y-6" [formGroup]="authForm" (ngSubmit)="onSubmit()">
+                @if (isRegisterMode) {
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-slate-700">
+                            Full Name
+                        </label>
+                        <div class="mt-1">
+                            <input id="name" formControlName="name" type="text" autocomplete="name"
+                                   placeholder="John Doe"
+                                   class="appearance-none block w-full px-4 py-3 border border-slate-300 rounded-md shadow-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary sm:text-sm transition-all text-slate-900"
+                                   [ngClass]="{'border-red-500 ring-red-500': authForm.get('name')?.invalid && authForm.get('name')?.touched}">
+                            @if (authForm.get('name')?.invalid && authForm.get('name')?.touched) {
+                                <p class="mt-1 text-xs text-red-600 font-medium">Full name is required during registration.</p>
+                            }
+                        </div>
+                    </div>
+                }
+
+                <div>
+                    <label for="email" class="block text-sm font-medium text-slate-700">
+                        Email address
+                    </label>
+                    <div class="mt-1">
+                        <input id="email" formControlName="email" type="email" autocomplete="email"
+                               placeholder="name@example.com"
+                               class="appearance-none block w-full px-4 py-3 border border-slate-300 rounded-md shadow-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary sm:text-sm transition-all text-slate-900"
+                               [ngClass]="{'border-red-500 ring-red-500': authForm.get('email')?.invalid && authForm.get('email')?.touched}">
+                        @if (authForm.get('email')?.invalid && authForm.get('email')?.touched) {
+                            <p class="mt-1 text-xs text-red-600 font-medium">Please enter a valid email address.</p>
+                        }
+                    </div>
+                </div>
+
+                <div>
+                    <label for="password" class="block text-sm font-medium text-slate-700">
+                        Password
+                    </label>
+                    <div class="mt-1">
+                        <input id="password" formControlName="password" type="password" autocomplete="current-password"
+                               placeholder="Enter your password"
+                               class="appearance-none block w-full px-4 py-3 border border-slate-300 rounded-md shadow-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary sm:text-sm transition-all text-slate-900"
+                               [ngClass]="{'border-red-500 ring-red-500': authForm.get('password')?.invalid && authForm.get('password')?.touched}">
+                        @if (authForm.get('password')?.invalid && authForm.get('password')?.touched) {
+                            <p class="mt-1 text-xs text-red-600 font-medium">Password must be at least 6 characters long.</p>
+                        }
+                    </div>
+                </div>
+
+                <div class="pt-2">
+                    <button type="submit"
+                            class="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-sm font-bold text-white bg-primary hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transition-all">
+                        {{ isRegisterMode ? 'Sign up' : 'Sign in' }}
+                    </button>
+                    
+                    <div class="mt-6 text-center">
+                        <p class="text-xs text-slate-500">
+                            {{ isRegisterMode ? 'Already have an account?' : "Don't have an account?" }}
+                            <button type="button" (click)="toggleMode()" class="text-primary font-bold hover:underline transiton-colors ml-1">
+                                {{ isRegisterMode ? 'Sign in here' : 'Create an account' }}
+                            </button>
+                        </p>
+                    </div>
+
+                    <button type="button" (click)="cancel()"
+                            class="mt-4 w-full flex justify-center py-3 px-4 border border-slate-300 rounded-md shadow-sm text-sm font-bold text-slate-700 bg-white hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transition-all">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>

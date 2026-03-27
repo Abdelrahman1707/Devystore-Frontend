@@ -1,0 +1,41 @@
+<main class="py-24 px-6 lg:px-20 min-h-[70vh] bg-white">
+    <div class="max-w-3xl mx-auto">
+        <!-- Header -->
+        <div class="mb-12 pb-6 border-b border-slate-200">
+            <h1 class="text-3xl font-bold text-slate-900">Frequently Asked Questions</h1>
+            <p class="text-sm text-slate-500 mt-2">Find answers to common questions about our store, shipping, and more.</p>
+        </div>
+
+        @if (isLoading) {
+            <div class="flex items-center justify-center py-32">
+                <div class="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin"></div>
+            </div>
+        } @else if (faqs.length > 0) {
+            <div class="space-y-3">
+                @for (faq of faqs; track faq._id; let i = $index) {
+                    <div class="border border-slate-200 rounded-lg overflow-hidden transition-all"
+                         [class.bg-slate-50]="openIndex === i">
+                        <!-- Question -->
+                        <button class="w-full flex items-center justify-between p-5 text-left cursor-pointer hover:bg-slate-50 transition-colors"
+                                (click)="toggle(i)">
+                            <span class="text-sm font-bold text-slate-900 pr-4">{{ faq.question }}</span>
+                            <span class="text-slate-400 text-lg flex-shrink-0 transition-transform duration-200"
+                                  [class.rotate-45]="openIndex === i">+</span>
+                        </button>
+                        <!-- Answer -->
+                        @if (openIndex === i) {
+                            <div class="px-5 pb-5 pt-0">
+                                <p class="text-sm text-slate-600 leading-relaxed">{{ faq.answer }}</p>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        } @else {
+            <div class="text-center py-32 border-2 border-dashed border-slate-200 rounded-xl bg-slate-50">
+                <h3 class="text-xl font-bold text-slate-900 mb-2">No FAQs Yet</h3>
+                <p class="text-sm text-slate-500">Check back soon for answers to common questions.</p>
+            </div>
+        }
+    </div>
+</main>

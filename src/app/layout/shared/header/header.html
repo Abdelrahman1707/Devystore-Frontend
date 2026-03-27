@@ -1,0 +1,49 @@
+<header class="sticky top-0 z-50 w-full border-b border-slate-200 bg-white px-6 lg:px-20 py-4">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+        <!-- Logo -->
+        <div class="flex items-center gap-2 cursor-pointer" routerLink="/">
+            <div class="w-1.5 h-5 bg-primary rounded-full"></div>
+            <h1 class="text-base font-bold tracking-tight text-slate-900 uppercase">DEVYSTORE</h1>
+        </div>
+        
+        <!-- Dynamic Nav Links -->
+        <nav class="hidden md:flex items-center gap-8">
+            @for (item of navItems; track item.label) {
+                @if (item.label === 'Cart') {
+                    <a class="text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors flex items-center gap-1.5 cursor-pointer"
+                       [routerLink]="item.url" routerLinkActive="text-slate-900">
+                        {{ item.label }}
+                        @if (cartService.totalItems > 0) {
+                            <span class="bg-primary text-white text-[10px] w-5 h-5 flex items-center justify-center rounded-full font-bold">{{ cartService.totalItems }}</span>
+                        }
+                    </a>
+                } @else {
+                    <a class="text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors cursor-pointer"
+                       [routerLink]="item.url" routerLinkActive="text-slate-900">
+                        {{ item.label }}
+                    </a>
+                }
+            }
+
+            @if (userData?.role === 'admin') {
+                <a class="text-sm font-semibold text-brand hover:text-brand/80 transition-colors cursor-pointer" routerLink="/dashboard">
+                    Dashboard
+                </a>
+            }
+        </nav>
+
+        <!-- Auth Actions -->
+        <div class="flex items-center gap-6">
+            @if (userData) {
+                <span class="text-sm text-slate-600 hidden sm:inline">Hi, <strong class="text-slate-900">{{ userData.name }}</strong></span>
+                <button class="text-sm font-semibold text-slate-500 hover:text-red-600 transition-colors" (click)="logout()">
+                    Logout
+                </button>
+            } @else {
+                <button class="text-sm font-semibold text-slate-900 hover:text-brand transition-colors" routerLink="/login">
+                    Login
+                </button>
+            }
+        </div>
+    </div>
+</header>

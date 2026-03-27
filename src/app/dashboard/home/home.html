@@ -1,0 +1,118 @@
+<div class="py-12 px-6 lg:px-10 bg-slate-50 min-h-screen">
+    <div class="mb-12 border-b border-slate-200 pb-8 flex flex-col md:flex-row md:items-end justify-between">
+        <div>
+            <span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-4 block">System Command</span>
+            <h2 class="text-3xl font-bold text-primary heading-font uppercase tracking-tight">Performance Overview</h2>
+            <p class="text-slate-500 text-xs mt-2 font-medium">Real-time engagement analytics and fulfillment operations health.</p>
+        </div>
+        <div class="flex gap-2 mt-6 md:mt-0">
+            <div class="h-2 w-2 rounded-full bg-brand animate-pulse"></div>
+            <span class="text-[9px] uppercase font-bold text-brand tracking-widest">Live Feed Active</span>
+        </div>
+    </div>
+
+    <!-- Analytics Matrix -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+        <!-- Stat 1 -->
+        <div class="p-8 bg-white border border-slate-200 rounded shadow-sm group">
+            <p class="text-[9px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-3">Gross Revenue</p>
+            <div class="flex items-baseline gap-3 mb-1">
+                <h3 class="text-2xl font-bold text-primary">$42,910</h3>
+                <span class="text-brand text-[8px] font-bold uppercase tracking-widest border border-brand/20 px-1 rounded">+12.5%</span>
+            </div>
+            <p class="text-[8px] text-slate-400 font-bold uppercase tracking-tighter">Compared to Q1 2025</p>
+        </div>
+
+        <!-- Stat 2 -->
+        <div class="p-8 bg-white border border-slate-200 rounded shadow-sm group">
+            <p class="text-[9px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-3">Active Assets</p>
+            <div class="flex items-baseline gap-3 mb-1">
+                <h3 class="text-2xl font-bold text-primary">156</h3>
+                <span class="text-brand text-[8px] font-bold uppercase tracking-widest border border-brand/20 px-1 rounded">Stable</span>
+            </div>
+            <p class="text-[8px] text-slate-400 font-bold uppercase tracking-tighter">Total Stock Valuation Optimized</p>
+        </div>
+
+        <!-- Stat 3 -->
+        <div class="p-8 bg-white border border-slate-200 rounded shadow-sm group">
+            <p class="text-[9px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-3">Total Clients</p>
+            <div class="flex items-baseline gap-3 mb-1">
+                <h3 class="text-2xl font-bold text-primary">1,842</h3>
+                <span class="text-brand text-[8px] font-bold uppercase tracking-widest border border-brand/20 px-1 rounded">+8.3%</span>
+            </div>
+            <p class="text-[8px] text-slate-400 font-bold uppercase tracking-tighter">Verified Account Holders</p>
+        </div>
+
+        <!-- Stat 4 -->
+        <div class="p-8 bg-white border border-slate-200 rounded shadow-sm group">
+            <p class="text-[9px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-3">Conv. Rate</p>
+            <div class="flex items-baseline gap-3 mb-1">
+                <h3 class="text-2xl font-bold text-primary">4.1%</h3>
+                <span class="text-slate-400 text-[8px] font-bold uppercase tracking-widest border border-slate-100 px-1 rounded">-0.2%</span>
+            </div>
+            <p class="text-[8px] text-slate-400 font-bold uppercase tracking-tighter">Target Optimization Req.</p>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+        <!-- Visual Data Track -->
+        <div class="lg:col-span-2 bg-white border border-slate-200 rounded p-10 shadow-sm">
+            <div class="flex justify-between items-center mb-12">
+                <h4 class="text-xs font-bold uppercase tracking-widest text-primary">Network Throughput</h4>
+                <div class="flex gap-6">
+                    <div class="flex items-center gap-2">
+                        <div class="h-1.5 w-1.5 rounded-full bg-primary"></div>
+                        <span class="text-[8px] uppercase font-bold text-slate-400 tracking-widest">Active Hits</span>
+                    </div>
+                </div>
+            </div>
+            <div class="h-48 flex items-end justify-between gap-1">
+                @for (h of [30, 50, 40, 80, 60, 70, 50, 90, 70, 80, 50, 95]; track $index) {
+                    <div class="flex-1 bg-slate-50 border border-slate-100 group hover:bg-brand/20 transition-all cursor-pointer relative" [style.height.%]="h">
+                        <div class="absolute inset-x-0 -top-6 text-[8px] font-bold text-brand opacity-0 group-hover:opacity-100 text-center uppercase">{{ h }}%</div>
+                    </div>
+                }
+            </div>
+            <div class="mt-8 pt-6 border-t border-slate-50 flex justify-between text-[8px] font-bold text-slate-400 uppercase tracking-widest">
+                <span>00:00</span>
+                <span>06:00</span>
+                <span>12:00</span>
+                <span>18:00</span>
+                <span>23:59</span>
+            </div>
+        </div>
+
+        <!-- Recent Log Events -->
+        <div class="bg-white border border-slate-200 rounded p-10 shadow-sm flex flex-col justify-between">
+            <div>
+                <h4 class="text-xs font-bold uppercase tracking-widest text-primary mb-10 border-b border-slate-100 pb-4">Operational Logs</h4>
+                <div class="space-y-10">
+                    <div class="flex gap-6">
+                        <div class="w-0.5 h-10 bg-primary/20 rounded-full"></div>
+                        <div>
+                            <p class="text-[10px] font-bold text-primary uppercase tracking-tight">Deployment Executed</p>
+                            <p class="text-[8px] text-slate-400 font-bold uppercase tracking-widest mt-1">Status: OK • 4m ago</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-6">
+                        <div class="w-0.5 h-10 bg-primary/20 rounded-full"></div>
+                        <div>
+                            <p class="text-[10px] font-bold text-primary uppercase tracking-tight">Sync Sequence Success</p>
+                            <p class="text-[8px] text-slate-400 font-bold uppercase tracking-widest mt-1">Status: SYNC • 18m ago</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-6">
+                        <div class="w-0.5 h-10 bg-primary/20 rounded-full"></div>
+                        <div>
+                            <p class="text-[10px] font-bold text-primary uppercase tracking-tight">Backup Archive Finalized</p>
+                            <p class="text-[8px] text-slate-400 font-bold uppercase tracking-widest mt-1">Status: SECURE • 1h ago</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button routerLink="/dashboard/order-list" class="w-full mt-12 py-3.5 border border-slate-200 text-slate-400 text-[9px] font-bold uppercase tracking-widest rounded hover:bg-slate-50 transition-colors">
+                Audit All Entries
+            </button>
+        </div>
+    </div>
+</div>

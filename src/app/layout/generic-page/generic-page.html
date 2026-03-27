@@ -1,0 +1,27 @@
+<main class="py-24 px-6 lg:px-20 min-h-[70vh] bg-white">
+    <div class="max-w-4xl mx-auto">
+        @if (isLoading) {
+            <div class="flex items-center justify-center py-32">
+                <div class="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin"></div>
+            </div>
+        } @else if (pageData) {
+            <!-- Header -->
+            <div class="mb-12 pb-6 border-b border-slate-200">
+                <h1 class="text-3xl font-bold text-slate-900 heading-font">{{ pageData.title }}</h1>
+            </div>
+
+            <!-- Pre-rendered HTML Content -->
+            <div class="prose prose-slate max-w-none prose-headings:font-bold prose-headings:text-slate-900 prose-p:text-slate-600 prose-p:leading-relaxed prose-a:text-brand hover:prose-a:text-brand/80" 
+                 [innerHTML]="safeContent">
+            </div>
+        } @else {
+            <div class="text-center py-32 border-2 border-dashed border-slate-200 rounded-xl bg-slate-50">
+                <h3 class="text-xl font-bold text-slate-900 mb-2">Page Not Found</h3>
+                <p class="text-sm text-slate-500 mb-6">The page you are looking for doesn't exist.</p>
+                <button routerLink="/" class="px-6 py-2.5 bg-primary text-white font-semibold rounded hover:bg-slate-800 transition-colors">
+                    Back to Home
+                </button>
+            </div>
+        }
+    </div>
+</main>

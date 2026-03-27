@@ -1,0 +1,199 @@
+<main class="py-12 md:py-24 px-6 lg:px-20 min-h-screen bg-slate-50">
+    <div class="max-w-5xl mx-auto">
+        <!-- Header -->
+        <div class="mb-12 pb-6 border-b border-slate-200">
+            <h1 class="text-3xl font-bold text-slate-900 mb-2">My Account</h1>
+            <p class="text-sm text-slate-500">Manage your personal information and track your orders.</p>
+        </div>
+
+        <!-- Profile Section -->
+        <div class="mb-16 bg-white rounded-xl border border-slate-200 p-8 shadow-sm">
+            <div class="flex items-center justify-between mb-8">
+                <h2 class="text-xl font-bold text-slate-900">Personal Information</h2>
+                <button (click)="toggleEditProfile()" 
+                        class="px-4 py-2 text-sm font-semibold border border-slate-200 rounded-lg hover:bg-slate-50 transition-all">
+                    {{ isEditingProfile ? 'Cancel' : 'Edit Profile' }}
+                </button>
+            </div>
+
+            @if (isEditingProfile) {
+                <div class="space-y-8">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="space-y-2">
+                            <label class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Full Name</label>
+                            <input [(ngModel)]="editName" type="text" 
+                                   class="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-brand">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Email Address</label>
+                            <input [(ngModel)]="editEmail" type="email" 
+                                   class="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-brand">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Mobile Number</label>
+                            <input [(ngModel)]="editPhone" type="tel" placeholder="e.g. +201..."
+                                   class="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-brand">
+                        </div>
+                    </div>
+
+                    <!-- Address Management -->
+                    <div class="space-y-4">
+                        <label class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Saved Addresses</label>
+                        <div class="grid grid-cols-1 gap-4">
+                            @for (addr of editAddresses; track $index) {
+                                <div class="flex items-center justify-between p-4 bg-slate-50 border border-slate-200 rounded-lg">
+                                    <div class="flex items-center gap-4">
+                                        <div class="flex flex-col">
+                                            <span class="text-xs font-bold text-slate-900 capitalize">{{ addr.label }}</span>
+                                            <span class="text-xs text-slate-500">{{ addr.address }}</span>
+                                        </div>
+                                        @if (addr.isDefault) {
+                                            <span class="px-2 py-0.5 bg-brand/10 text-brand text-[8px] font-bold uppercase rounded border border-brand/20">Default</span>
+                                        }
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        @if (!addr.isDefault) {
+                                            <button (click)="setDefaultAddress($index)" class="text-[10px] font-bold text-brand hover:underline">Set Default</button>
+                                        }
+                                        <button (click)="removeAddress($index)" class="text-[10px] font-bold text-red-500 hover:scale-110 transition-transform">Remove</button>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+
+                        <!-- Add New Address -->
+                        <div class="p-6 border-2 border-dashed border-slate-200 rounded-xl space-y-4">
+                            <h4 class="text-xs font-bold text-slate-900 uppercase">Add New Location</h4>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <input [(ngModel)]="newAddrLabel" placeholder="Label (Home, Work...)" 
+                                       class="w-full bg-white border border-slate-200 rounded px-4 py-2 text-xs">
+                                <input [(ngModel)]="newAddrContent" placeholder="Full Street Address..." 
+                                       class="md:col-span-2 w-full bg-white border border-slate-200 rounded px-4 py-2 text-xs">
+                            </div>
+                            <button (click)="addAddress()" class="px-4 py-2 bg-slate-900 text-white text-[10px] font-bold uppercase rounded hover:bg-black transition-colors">
+                                Add to list
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="pt-6 border-t border-slate-100">
+                        <button (click)="saveProfile()" 
+                                class="px-10 py-3.5 bg-brand text-white font-bold rounded shadow-lg hover:shadow-brand/20 hover:-translate-y-0.5 transition-all">
+                            Finalize Profile
+                        </button>
+                    </div>
+                </div>
+            } @else {
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                    <div>
+                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2">Identify</p>
+                        <p class="text-sm font-bold text-slate-900 lowercase">{{ userProfile?.name || '---' }}</p>
+                    </div>
+                    <div>
+                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2">Comms</p>
+                        <p class="text-sm font-bold text-slate-900">{{ userProfile?.email || '---' }}</p>
+                    </div>
+                    <div>
+                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2">Contact</p>
+                        <p class="text-sm font-bold text-slate-900">{{ userProfile?.phone || 'Not added' }}</p>
+                    </div>
+                    <div class="relative group">
+                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2">Network Origin</p>
+                        @if (getDefaultAddress(); as def) {
+                            <p class="text-sm font-bold text-slate-900 truncate" [title]="def.address">{{ def.address }}</p>
+                            @if (userProfile!.addresses!.length > 1) {
+                                <span class="text-[8px] font-bold text-brand uppercase mt-1 block">+{{ userProfile!.addresses!.length - 1 }} Other Locations</span>
+                            }
+                        } @else {
+                            <p class="text-sm font-bold text-slate-400 italic">No origins cached</p>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="mb-12 pb-6 border-b border-slate-200">
+            <h2 class="text-2xl font-bold text-slate-900">Order History</h2>
+        </div>
+
+        @if (isLoading) {
+            <div class="flex items-center justify-center py-20">
+                <div class="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin"></div>
+            </div>
+        } @else if (orders.length === 0) {
+            <div class="flex flex-col items-center justify-center py-20 bg-white rounded-xl border border-slate-200">
+                <h3 class="text-xl font-semibold text-slate-900 mb-2">No orders yet</h3>
+                <p class="text-sm text-slate-500 mb-8">You haven't placed any orders with us yet.</p>
+                <button routerLink="/product-list" class="px-8 py-3 bg-primary text-white font-semibold rounded-lg hover:bg-slate-800 transition-all">
+                    Start Shopping
+                </button>
+            </div>
+        } @else {
+            <div class="space-y-12">
+                @for (order of orders; track order._id) {
+                    <div class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm">
+                        <!-- Summary Bar -->
+                        <div class="px-8 py-6 bg-slate-50 border-b border-slate-200 grid grid-cols-2 md:grid-cols-4 gap-6">
+                            <div>
+                                <p class="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Order Date</p>
+                                <p class="text-sm font-semibold text-slate-900">{{ order.createdAt | date:'longDate' }}</p>
+                            </div>
+                            <div>
+                                <p class="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Total</p>
+                                <p class="text-sm font-semibold text-slate-900">${{ order.totalPrice | number:'1.2-2' }}</p>
+                            </div>
+                            <div>
+                                <p class="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Order ID</p>
+                                <p class="text-sm font-medium text-slate-600">#{{ order._id?.slice(-8)?.toUpperCase() }}</p>
+                            </div>
+                            <div class="flex justify-start md:justify-end items-center">
+                                <span class="px-4 py-1 rounded-full text-[11px] font-bold border transform transition-transform hover:scale-105"
+                                      [ngClass]="getStatusClass(order.status)">
+                                    {{ order.status | uppercase }}
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Items -->
+                        <div class="p-8">
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                                @for (item of order.items; track $index) {
+                                    <div class="flex gap-4">
+                                        <div class="w-16 h-20 flex-shrink-0 rounded bg-slate-50 border border-slate-100 overflow-hidden">
+                                            <img [src]="staticURL + (item.product.imgURL || '')" class="w-full h-full object-cover" [alt]="item.product.name">
+                                        </div>
+                                        <div class="py-1">
+                                            <h5 class="text-sm font-bold text-slate-900 truncate max-w-[150px]">{{ item.product.name }}</h5>
+                                            <p class="text-xs text-slate-500 mb-1">Quantity: {{ item.quantity }}</p>
+                                            <p class="text-sm font-bold text-slate-900">${{ item.price | number:'1.2-2' }}</p>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                            
+                            <!-- Tracking -->
+                            <div class="mt-10 pt-8 border-t border-slate-100 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+                                <div>
+                                    <p class="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-2">Shipping To</p>
+                                    <p class="text-sm text-slate-600 max-w-sm">{{ order.shippingAddress }}</p>
+                                </div>
+                                <div class="flex items-center gap-6">
+                                    <span class="text-xs font-bold text-primary uppercase tracking-widest px-4 py-2 bg-slate-50 rounded-lg border border-slate-200">
+                                        Track Status: {{ order.status }}
+                                    </span>
+                                    
+                                    @if (order.status === 'pending') {
+                                        <button (click)="cancelOrder(order._id!)" 
+                                                class="text-xs font-bold text-red-500 hover:text-red-700 hover:underline transition-all uppercase tracking-wider">
+                                            Cancel Order
+                                        </button>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</main>
