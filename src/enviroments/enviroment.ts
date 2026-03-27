@@ -1,5 +1,5 @@
 export const environment = {
-  apiURL: 'http://localhost:3000/api/',
-  staticFilesUrl:'http://localhost:3000/uploads/',
+  apiURL: 'https://devystore-backend.vercel.app/api/',
+  staticFilesUrl: 'https://devystore-backend.vercel.app/uploads/',
   isProduction: false
 };
